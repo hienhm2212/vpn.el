@@ -1,0 +1,49 @@
+#+TITLE: vpn.el
+#+AUTHOR: Hien Huynh-Minh
+
+* vpn.el
+
+
+Manage VPN connections in Emacs via NetworkManager.
+
+* Features
+- List all avaiable VPN connections
+- Connect/disconnect VPN 
+- View connection status
+
+* Requirements
+
+- Emacs 27.1 or higher
+- NetworkManager with =nmcli= command-line tool
+- VPN connections configured in NetworkManager
+
+* Installation
+
+Clone this repo and add to your load path: 
+#+begin_src emacs-lisp
+(add-to-list 'load-path "/path/to/vpn.el")
+(require 'vpn)
+#+end_src
+
+* Usage
+
+
+** Interactive Commands
+- =M-x vpn-show-buffer= - Open VPN management buffer
+- =M-x vpn-connect= - Connect to a VPN
+- =M-x vpn-disconnect= - Disconnect active VPN
+- =M-x vpn-list= - Get list of all VPN connections
+- =M-x vpn-active= - Get currently active VPN name
+
+** Buffer Keybindings
+In the =*VPNs*= buffer:
+
+| Key | Action                |
+|-----+-----------------------|
+| =c=   | Connect VPN at point  |
+| =d=   | Disconnect active VPN |
+| =g=   | Refresh list          |
+| =q=   | Quit window           |
+
+* License
+MIT
